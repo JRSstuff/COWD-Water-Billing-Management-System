@@ -300,19 +300,18 @@ COWD/
 - **Defense Presentation:** [`presentation/COWD_PIT_Presentation.html`](presentation/COWD_PIT_Presentation.html)
 - **Tariff References:** [`references/cowd_tariff_references.md`](references/cowd_tariff_references.md)
 
-### Team Contributions (`M01`–`M12`)
+### Team Contributions (Group 3 — `M01`–`M11`)
 
-| ID | Role / Module | Primary Deliverables |
-| :--- | :--- | :--- |
-| **M01** | Lead Integrator & Main App Shell | `source/main_launcher.py`, `README.txt`, `build_zip.py` |
-| **M02** | Customer Model & Registry | `source/models/customer.py`, `source/ui/customer_frame.py` |
-| **M03** | Tariff & Rate Engine | `source/models/tariff.py`, `source/ui/tariff_frame.py`, `app.py`, `base_frame.py` |
-| **M04** | Billing Engine & Invoice Generator | `source/models/billing.py`, `source/ui/billing_frame.py` |
-| **M05** | Dashboard & Manual Computations | `source/ui/dashboard_frame.py`, `documentation/manual_computations.md` |
-| **M06** | Shared Data Store & Persistence | `source/utils/data_store.py`, `source/utils/export_utils.py` |
-| **M07** | Reports, SOA & Diagrams | `source/ui/reports_frame.py`, `documentation/diagrams/*` |
-| **M08** | Meter & Reading Validation | `source/models/meter.py`, `input_validation.py`, `meter_reading_frame.py` |
-| **M09** | Payments & Billing History | `source/models/payment.py`, `source/ui/payment_history_frame.py` |
-| **M10** | Search, Filter & Innovation 1 | `source/ui/reports_innovation.py`, `dashboard_reports_frame.py` |
-| **M11** | QA, Exporter & Test Suite | `source/utils/exporter.py`, `tests/test_driver.py`, `tests/master_test_matrix.md` |
-| **M12** | Documentation & Presentation | `documentation/*`, `presentation/*` |
+| ID | Member Name | Role / Module | Primary Deliverables |
+| :--- | :--- | :--- | :--- |
+| **M01** | **Danlord Farell A. Soriano** | Lead Integrator & Main App Shell | `source/main_launcher.py`, `README.txt`, `build_zip.py` |
+| **M02** | **Justine Roy P. Salvador** | Core Billing Engine & OOP Base | `source/models/billing.py`, `billing_helpers.py` |
+| **M03** | **Gabriel D. Razon** | Main Tkinter App Shell & Frame Template | `source/ui/app.py`, `source/ui/base_frame.py` |
+| **M04** | **Raymar Ver Reyes** | Official Tariffs & Classification Module | `source/ui/classification_frame.py`, `classification_rules.py` |
+| **M05** | **Glyza R. Sabarket** | Manual Computations & Billing Module | `source/ui/billing_frame.py`, `documentation/manual_computations.md` |
+| **M06** | **Joelay Mae A. Ubaub** | Seed Data & Customer Registry | `source/models/customer.py`, `source/ui/customer_frame.py`, `source/data_store.py` |
+| **M07** | **Kirby Brian O. Suarez** | Diagrams (IPO/UML) & Tariff Mgmt | `source/models/tariff.py`, `source/ui/tariff_frame.py`, `documentation/diagrams/*` |
+| **M08** | **Ryan G. Romero** | Meter Specs & Reading Validation | `source/models/meter.py`, `input_validation.py`, `meter_reading_frame.py` |
+| **M09** | **James Matthew G. Uba** | Payments & Billing History | `source/models/payment.py`, `source/ui/payment_history_frame.py` |
+| **M10** | **Josh Vincent Y. Rombines** | Dashboard, Reports & Innovation 1 | `source/ui/reports_innovation.py`, `dashboard_reports_frame.py` |
+| **M11** | **Axellpierce Dave G. Yamit** | QA Test Suite & Innovation 2 (Exporter) | `source/utils/exporter.py`, `tests/test_driver.py`, `tests/master_test_matrix.md` |
