@@ -1,0 +1,29 @@
+=== M12 AGENT LOG: Joelay Mae A. Ubaub & Glyza R. Sabarket ===
+Role: Help Modal, Master Documentation & Presentation Deck
+Date: 2026-12-03
+
+1. THOUGHT PROCESS & CHECKLIST
+- Checked optional packages: python-pptx (AVAILABLE), reportlab (AVAILABLE), python-docx (NOT_AVAILABLE).
+- Created source/ui/help_about.py with HelpAboutModal (standalone runnable + pluggable) containing:
+  [x] Scrollable User Guide (tk.Text + ttk.Scrollbar)
+  [x] PHP 2-decimal rounding rule
+  [x] COWD data sources & tariff reference
+  [x] Mandatory disclaimer: "Academic simulation only – not an official utility billing system."
+- Compiled documentation/System_Documentation.md covering:
+  [x] Cover/Title metadata (USTP CDO, BSCS, Mr. Kenneth C. Ampolitod, December 2026)
+  [x] System Overview & Academic Disclaimer
+  [x] Billing Analysis & Manual Computations Summary
+  [x] 5-Class OOP Contract & Data Store Design
+  [x] Implementation Summary & User Guide
+  [x] Test Results Summary (M05 & M12)
+  [x] Contribution Report (M01-M12)
+- Built presentation/Final_Presentation_Outline.md structured for the 30-minute defense:
+  [x] 2m Intro & References
+  [x] 5m Live Demo
+  [x] 3m Manual vs. System Math
+  [x] 10m Code Q&A
+  [x] 10m Modification Drills
+
+2. VERIFICATION
+- HelpAboutModal headless Tkinter instantiation & disclaimer check: PASS
+- Updated AGENT_SYNC.md under M12 with Status = DONE.

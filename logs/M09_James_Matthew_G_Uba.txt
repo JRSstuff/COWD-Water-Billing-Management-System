@@ -1,0 +1,24 @@
+M09 Log — James Matthew G. Uba (Payments & Billing History Module)
+====================================================================
+
+1. Thought Process & Adaptation
+-------------------------------
+- Inspected existing `payment.py` and `payment_history_frame.py` in the parent directory (`C:\Users\BeboyPC\Downloads\CS112`).
+- Preserved James's exact `Payment` logic:
+  - Private `__balance`, `__history`, `__bill_id`, `__account`, `__period`, `__rate`, `__amount_due`.
+  - `@property` getters for `bill_id`, `account`, `account_id`, `period`, `rate`, `amount_due`, `balance`, `history`, and `status` (`Unpaid` -> `Partial` -> `Paid`).
+  - `pay(cash)` computes `applied = min(cash, self.__balance)`, `change = cash - applied`, updates `self.__balance`, and appends a 9-tuple to `self.__history`.
+  - Rejects `cash <= 0` with `ValueError("Payment must be greater than 0.")` and settled bills (`__balance <= 0`) with `ValueError("Bill is already settled.")`.
+  - Added `to_dict()` and `from_dict()` for `DataStore` / JSON persistence.
+- Adapted `PaymentHistoryFrame` in `source/ui/payment_history_frame.py`:
+  - Subclasses `BaseModuleFrame` (`source/ui/base_frame.py`) for seamless `COWDApp` integration under `"Payments & History"`.
+  - Preserved the 9-column `ttk.Treeview` (`Date`, `Bill`, `Account`, `Period`, `Rate`, `Paid`, `Change`, `Balance`, `Status`), bill selector, cash entry, output status label, and live `Account` / `Period` filters.
+  - Added `_sync_from_store()` and `_persist_payment()` so payments update `store.payments`, `store.bills` status, and `store.audit_log`.
+  - Preserved standalone Thonny execution (`if __name__ == "__main__":`) with seed bill `B001` (`ACC-101`, `2026-10`, `1000.00`).
+
+2. Test Results (TC-15 to TC-17)
+--------------------------------
+- TC-15 (pay 400 on B001 with 1000.00): PASS -> applied=400.0, change=0.0, balance=600.0, status=Partial
+- TC-16 (pay 700 on B001 with 600.00): PASS -> applied=600.0, change=100.0, balance=0.0, status=Paid
+- TC-17 (0, -5, settled bill): PASS -> 0 and -5 raised "Payment must be greater than 0."; settled bill raised "Bill is already settled."
+- UI + DataStore integration check: PASS -> `PaymentHistoryFrame(root, store=DataStore())` loaded `B001` cleanly.

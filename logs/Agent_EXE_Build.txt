@@ -1,0 +1,21 @@
+Agent Build-EXE — Standalone Windows .exe Build Log
+===================================================
+Timestamp: 2026-12-03 21:56:40 +08:00
+PyInstaller Version: 6.22.1 (Python 3.14.6, Windows-11)
+
+1. Frozen-App Path Fixes:
+   - source/main_launcher.py: Added `getattr(sys, "frozen", False)` check using `sys._MEIPASS` for bundled read-only modules and `os.path.dirname(sys.executable)` for the executable's directory.
+   - source/data_store.py: Added `_default_data_file()` so `DataStore.DEFAULT_DATA_FILE` resolves to `cowd_data.json` next to `sys.executable` when frozen, while keeping `source/cowd_data.json` for source runs.
+   - source/utils/exporter.py: Updated `_ensure_parent_dir()` so relative export paths resolve relative to `os.path.dirname(sys.executable)` when frozen, ensuring exported `.csv` and `.txt` files save next to the `.exe` rather than inside a temp folder.
+
+2. Exact PyInstaller Command:
+   pyinstaller --noconfirm --clean --onefile --windowed --name COWD_Billing_System --paths source --distpath dist/exe_test source/main_launcher.py
+
+3. Output Artifacts:
+   - Executable: dist/exe_test/COWD_Billing_System.exe
+   - Member Checklist: dist/exe_test/HOW_TO_TEST.txt
+
+4. Smoke-Test Results:
+   - Launched dist/exe_test/COWD_Billing_System.exe with WorkingDirectory=dist/exe_test.
+   - ProcessId=17640 remained Running=True after 4 seconds (no ModuleNotFoundError, FileNotFoundError, or Tkinter crash).
+   - Terminated cleanly after verification.

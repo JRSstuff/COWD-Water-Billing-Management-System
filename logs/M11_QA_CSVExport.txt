@@ -1,0 +1,36 @@
+M11 — Justine Roy P. Salvador & Josh Vincent Rombines
+Role: Master Test Suite & Innovation 2 (CSV/Text Export)
+Files:
+- source/utils/exporter.py (verified existing implementation: export_bill_receipt_txt, export_customers_csv, export_billing_summary_csv, export_report_summary_csv, export_payments_csv)
+- tests/test_driver.py (TC-01 through TC-20)
+- tests/master_test_matrix.md
+
+Thought Process:
+1. Inspected source/models/ (Customer, Meter, Tariff, Payment), source/data_store.py, source/reports_innovation.py, and source/utils/exporter.py.
+2. Verified Innovation 2 functions in source/utils/exporter.py.
+3. Wrote automated driver tests in tests/test_driver.py covering TC-01 through TC-20.
+4. Executed `python tests/test_driver.py` and recorded real pass/fail results (18/20 PASS, 2 FAIL).
+
+Raw Test Execution Output (`python C:\Users\BeboyPC\Downloads\CS112\COWD\tests\test_driver.py`):
+[PASS] TC-01: Customer creation & Residential classification
+[PASS] TC-02: Commercial & Government classifications
+[PASS] TC-03: Customer to_dict() & private __ encapsulation
+[PASS] TC-04: Duplicate account ID rejection
+[PASS] TC-05: Dashboard KPI aggregations
+[PASS] TC-06: Classification-wise summary reconciliation
+[FAIL] TC-07: Innovation 1 High-Consumption Alert & Tips -> 
+[PASS] TC-08: Meter reading & consumption calculation
+[PASS] TC-09: Invalid meter reading rejection
+[FAIL] TC-10: Meter multiplier & 0-usage boundary -> 
+[PASS] TC-11: Meter to_dict() & reading history
+[PASS] TC-12: Tariff 0-usage minimum charge
+[PASS] TC-13: Tariff bracket boundaries
+[PASS] TC-14: Rate-history snapshot preservation
+[PASS] TC-15: Partial payment & remaining balance
+[PASS] TC-16: Full payment & change calculation
+[PASS] TC-17: Invalid payment rejection
+[PASS] TC-18: DataStore CRUD & JSON persistence
+[PASS] TC-19: Innovation 2 Itemized Receipt .txt export
+[PASS] TC-20: Innovation 2 CSV UTF-8 exports
+
+SUMMARY: 18/20 tests passed.

@@ -1,0 +1,21 @@
+Agent M07: Kirby Brian O. Suarez
+Role: Diagrams (IPO/UML) & Tariff Management Module
+Date: 2026-12-03
+
+1. Thought Process & Design:
+   - Inspected AGENT_SYNC.md, source/models/customer.py, and source/models/meter.py to match exact OOP conventions: private __ attributes, get_*/set_* methods with ValueError validation, and to_dict() serialization.
+   - Designed Tariff in source/models/tariff.py with __tariff_id, __classification, __meter_size, __effective_period, __minimum_charge, __tier_rates, __environmental_fee, and __vat_rate.
+   - Built source/ui/tariff_frame.py as a standalone runnable Tkinter frame with DataStore integration and a local fallback DataStore when data_store.py is not yet present.
+
+2. Diagram Notes:
+   - Created documentation/diagrams/ipo_diagram.md (+ ipo_diagram.png) covering system-wide Input, Process, and Output.
+   - Created documentation/diagrams/flowchart.md (+ flowchart.png) covering DataStore load, module routing, tariff bracket validation, billing calculation, and payment settlement.
+   - Created documentation/diagrams/uml_class_diagram.md (+ uml_class_diagram.png) covering all 5 locked classes (Customer, Meter, Tariff, Billing, Payment) with - private fields, constructors, and + getters/setters.
+
+3. TC-03 & TC-12 Verification Results:
+   - TC-03 PASS: Valid tariff & compute_charge(25) -> 582.40 PHP
+   - TC-12 PASS (negative min_charge): rejected with ValueError
+   - TC-12 PASS (negative rate): rejected with ValueError
+   - TC-12 PASS (missing tier_rates): rejected with ValueError
+   - TC-12 PASS (missing keys): rejected with ValueError
+   - TC-12 PASS (overlapping brackets): rejected with ValueError

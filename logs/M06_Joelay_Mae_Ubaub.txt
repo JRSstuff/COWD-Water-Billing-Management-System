@@ -1,0 +1,24 @@
+M06 — Joelay Mae A. Ubaub
+Role: Fictional Seed Data & Customer Module
+Date: 2026-12-03
+
+1. THOUGHT PROCESS
+- Reviewed AGENT_SYNC.md and existing source/models/meter.py to match the project's Python 3.14 standard-library-only OOP conventions (private __ attributes, explicit getters/setters, to_dict()).
+- Designed Customer in source/models/customer.py with private attributes:
+  __account_id, __name, __address, __classification, __business_type, __active.
+- Designed source/seed_data.py with 11 fictional Cagayan de Oro customers (ACC-101 for M08/M09 compatibility + COWD-0001 through COWD-0010) across 3 classifications (Residential, Commercial, Government/Institutional), separate business_type ("N/A" for non-business), sample meters (including MTR-101), sample bills (including B001 = PHP 1,000.00), and sample payments.
+- Built CustomerFrame in source/ui/customer_frame.py as a standalone-runnable Tkinter Frame (Thonny-compatible) and pluggable into app.py, supporting Add, Search, Edit, TC-13 duplicate Account ID rejection, and TC-20 Deactivate-instead-of-Delete for billed accounts.
+
+2. VALIDATION RULES
+- account_id: non-empty string, stripped; must be unique (case-insensitive check on Add/Edit).
+- name: non-empty string, stripped.
+- address: non-empty string, stripped.
+- classification: must be one of ("Residential", "Commercial", "Government/Institutional", "Government").
+- business_type: string; defaults to "N/A" if empty.
+- active: boolean (True/False).
+
+3. TEST RESULTS (TC-13 & TC-20)
+- Customer model unit check: PASSED (private attributes, getters/setters, to_dict()).
+- Seed data check: PASSED (11 customers, ACC-101 + COWD-0001..0010, B001 = PHP 1,000.00).
+- TC-13 (Duplicate Account ID rejection): PASSED — attempting to add 'ACC-101' triggered messagebox.showerror and returned False without adding a duplicate.
+- TC-20 (Deactivate instead of Delete for billed accounts): PASSED — attempting to delete 'ACC-101' (which has bill B001) marked the account Inactive (is_active() == False), preserved billing history, and showed messagebox.showinfo.

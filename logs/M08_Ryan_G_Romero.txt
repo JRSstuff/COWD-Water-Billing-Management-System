@@ -1,0 +1,28 @@
+=== M08: Meter Specs & Reading Validation Module (Ryan G. Romero) ===
+Date: 2026-12-03
+
+1. Thought Process & Inspection:
+- Checked AGENT_SYNC.md and inspected Ryan's existing normalized files:
+  - source/models/meter.py
+  - source/utils/input_validation.py
+  - source/ui/meter_reading_frame.py
+- Confirmed Ryan's Meter class, validate_readings(), validate_multiplier(), is_duplicate_meter_id(), and ERROR_CATALOG were already preserved and organized under source/models/, source/utils/, and source/ui/.
+
+2. Integration Changes Made:
+- source/models/meter.py:
+  - Updated set_readings() import of validate_readings with fallback chain (utils.input_validation -> source.utils.input_validation -> input_validation) so it works both in COWDApp and solo in Thonny.
+- source/ui/meter_reading_frame.py:
+  - Updated imports of Meter and input_validation with fallback chain for solo Thonny and COWDApp package execution.
+  - Added optional `data_store=None` parameter to `MeterReadingFrame.__init__(self, parent, data_store=None, shared_meters=None)`.
+  - Added `_load_from_store()` to convert DataStore meter dicts into Meter instances, and `refresh()` to reload from DataStore.
+  - Updated `_save_meter()` and `_validate_and_compute()` to sync changes back to `self.data_store.meters` and call `self.data_store.save_data()` when `data_store` is provided.
+  - Preserved solo mode with seed meters MTR-101 and MTR-202 when `data_store=None`.
+
+3. Re-Test Results (Zero Crashes):
+- TC-08 (blank): PASS -> ValueError: "Previous reading is required and cannot be blank." / "Current reading is required and cannot be blank."
+- TC-09 ("abc"): PASS -> ValueError: "Current reading must be a valid numeric value."
+- TC-10 (negative): PASS -> ValueError: "Current reading cannot be negative (must be >= 0)."
+- TC-11 (curr < prev): PASS -> ValueError: "Current reading cannot be less than the previous reading."
+- TC-VAL (45.00 m³ + duplicate Meter ID blocked): PASS -> MTR-101 (100.0 -> 145.0) = 45.00 m³; is_duplicate_meter_id("MTR-101") = True.
+- MeterReadingFrame Solo Mode (data_store=None): PASS -> ['MTR-101', 'MTR-202']
+- MeterReadingFrame DataStore Mode (data_store=DataStore()): PASS -> ['MTR-101']

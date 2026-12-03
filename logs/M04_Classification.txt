@@ -1,0 +1,21 @@
+[M04 - Official Tariffs & Classification Module Log]
+Date: 2026-12-03
+
+1. Rate Research & Citations:
+   - Official portal: https://www.cowd.gov.ph (Current Water Rates & Meter Calculator)
+   - Regulatory framework: LWUA standard classifications (Residential, Commercial/Industrial, Government, Bulk/Wholesale), meter sizes 1/2" to 2", progressive brackets 0-10, 11-20, 21-30, 31-40, 41+ m³.
+   - Documented baseline (effective 2014): Residential 1/2" minimum charge (0-10 m³) = PHP 218.40 (PHP 21.84/m³ base). Proposed LWUA adjustment (~PHP 30.58/m³) noted as pending.
+   - Senior Citizen Discount: RA 9994 Art. 12 Sec. 1 -> 5% discount for Residential accounts <= 30 m³ registered in Senior Citizen's name; late-payment penalties are NOT waived.
+   - Unverified brackets/sizes (11+ m³ for 1/2", 3/4" to 2" meters, Commercial/Industrial, Government, Bulk/Wholesale, exact penalty %) explicitly marked "Not Modeled" in references/cowd_tariff_references.md and set to None in classification_rules.py (no fabricated rates).
+
+2. Implementation:
+   - source/classification_rules.py: ClassificationRule OOP class with private __ attributes, @property getters/setters, to_dict(), 4 classifications, separate business_type ("N/A" for non-business; does not auto-override tariff), RA 9994 Senior Citizen check, and create_rate_snapshot() for TC-18.
+   - source/ui/classification_frame.py: Standalone runnable Tkinter frame inheriting BaseModuleFrame, supporting classification lookup (TC-01), business-type validation, and rate-snapshot capture (TC-18).
+
+3. Verification (TC-01 & TC-18):
+   - Verified Residential 1/2" 0-10 m³ == 218.40, non-business Business Type forced to "N/A".
+   - Verified Senior Citizen 5% discount eligible at 25 m³ and ineligible at 35 m³ (> 30 m³ cap).
+   - Verified Commercial/Industrial requires Business Type and returns None ("Not Modeled") for unverified rates.
+   - Verified create_rate_snapshot() sets business_type_overrides_tariff = False.
+   - Verified ui.classification_frame imports cleanly without errors.
+   - Result: TC-01 & TC-18 PASS.

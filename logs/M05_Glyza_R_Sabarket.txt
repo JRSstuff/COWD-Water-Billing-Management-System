@@ -1,0 +1,24 @@
+=== M05 AGENT LOG: Glyza R. Sabarket ===
+Role: Manual Computations & Billing Module
+Date: 2026-12-03
+
+1. THOUGHT PROCESS & NOTES
+- Inspected AGENT_SYNC.md, source/ui/base_frame.py, and source/seed_data.py.
+- Note: source/billing_engine.py and references/cowd_tariff_references.md were not present in the workspace yet, so TARIFF_SCHEDULE was implemented directly in source/billing_helpers.py using the approved 1/2" COWD simulation rates for Residential, Commercial, and Government/Institutional classifications.
+- Created documentation/manual_computations.md with step-by-step arithmetic for 3 classifications + boundary cases (0 m3, 10 m3, 11 m3, 45 m3).
+- Created source/billing_helpers.py with format_php(), compute_consumption(), compute_itemized_bill(), and has_duplicate_period_bill().
+- Created source/ui/billing_frame.py (standalone runnable + pluggable BaseModuleFrame subclass) with [Compute], [Clear], [Save Bill], itemized bracket Treeview, and TC-14 duplicate-period bill prevention.
+
+2. MANUAL VS. PROGRAM VERIFICATION (TC-02, TC-04)
+- Residential 0 m3:   Manual = PHP 225.00   | Program = PHP 225.00   | Discrepancy = 0.00 PHP [PASS]
+- Residential 10 m3:  Manual = PHP 225.00   | Program = PHP 225.00   | Discrepancy = 0.00 PHP [PASS]
+- Residential 11 m3:  Manual = PHP 247.50   | Program = PHP 247.50   | Discrepancy = 0.00 PHP [PASS]
+- Residential 45 m3:  Manual = PHP 1,160.00 | Program = PHP 1,160.00 | Discrepancy = 0.00 PHP [PASS]
+- Commercial 45 m3:   Manual = PHP 2,320.00 | Program = PHP 2,320.00 | Discrepancy = 0.00 PHP [PASS]
+- Gov/Inst 25 m3:     Manual = PHP 863.75   | Program = PHP 863.75   | Discrepancy = 0.00 PHP [PASS]
+
+3. TEST CASE RESULTS
+- TC-02 (Tiered Water Charge & Boundary Computations): PASS (0.00 PHP discrepancy)
+- TC-04 (Classification Rate Selection & Itemized Breakdown): PASS (0.00 PHP discrepancy)
+- TC-14 (Duplicate-Period Bill Prevention): PASS (has_duplicate_period_bill blocks duplicate account_id + period)
+- UI Smoke Test (BillingFrame instantiation & on_compute): PASS

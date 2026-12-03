@@ -1,0 +1,239 @@
+[
+  {
+    "step": "01_launcher_dashboard",
+    "tc": "TC-01, TC-18",
+    "capture": {
+      "file": "01_launcher_dashboard.png",
+      "path": "C:\\Users\\BeboyPC\\Downloads\\CS112\\COWD\\documentation\\screenshots\\01_launcher_dashboard.png",
+      "bbox": [
+        48,
+        71,
+        1168,
+        771
+      ],
+      "size_bytes": 48546,
+      "non_blank": true
+    },
+    "popups": [],
+    "status": "PASS"
+  },
+  {
+    "step": "02_customers_list_and_add",
+    "tc": "TC-04, TC-05, TC-13, TC-20",
+    "capture": {
+      "file": "02_customers_list_and_add.png",
+      "path": "C:\\Users\\BeboyPC\\Downloads\\CS112\\COWD\\documentation\\screenshots\\02_customers_list_and_add.png",
+      "bbox": [
+        48,
+        71,
+        1168,
+        771
+      ],
+      "size_bytes": 51028,
+      "non_blank": true
+    },
+    "popups": [
+      {
+        "level": "ERROR",
+        "title": "Duplicate Account ID (TC-13)",
+        "message": "Account ID 'COWD-9999' already exists. Please enter a unique Account ID."
+      }
+    ],
+    "status": "PASS"
+  },
+  {
+    "step": "03_classification_rules",
+    "tc": "TC-02",
+    "capture": {
+      "file": "03_classification_rules.png",
+      "path": "C:\\Users\\BeboyPC\\Downloads\\CS112\\COWD\\documentation\\screenshots\\03_classification_rules.png",
+      "bbox": [
+        48,
+        71,
+        1168,
+        771
+      ],
+      "size_bytes": 41851,
+      "non_blank": true
+    },
+    "popups": [],
+    "status": "PASS"
+  },
+  {
+    "step": "04_tariff_management",
+    "tc": "TC-03, TC-06, TC-07, TC-12",
+    "capture": {
+      "file": "04_tariff_management.png",
+      "path": "C:\\Users\\BeboyPC\\Downloads\\CS112\\COWD\\documentation\\screenshots\\04_tariff_management.png",
+      "bbox": [
+        48,
+        71,
+        1168,
+        771
+      ],
+      "size_bytes": 30080,
+      "non_blank": true
+    },
+    "popups": [
+      {
+        "level": "ERROR",
+        "title": "Validation Error",
+        "message": "Tariff ID must be a non-empty string."
+      }
+    ],
+    "status": "PASS"
+  },
+  {
+    "step": "05_meter_specs_and_valid_reading",
+    "tc": "TC-08-Valid",
+    "capture": {
+      "file": "05_meter_specs_and_valid_reading.png",
+      "path": "C:\\Users\\BeboyPC\\Downloads\\CS112\\COWD\\documentation\\screenshots\\05_meter_specs_and_valid_reading.png",
+      "bbox": [
+        48,
+        71,
+        1168,
+        771
+      ],
+      "size_bytes": 37552,
+      "non_blank": true
+    },
+    "popups": [],
+    "status": "PASS"
+  },
+  {
+    "step": "06_meter_invalid_reading_cases",
+    "tc": "TC-08, TC-09, TC-10, TC-11",
+    "capture": {
+      "file": "06_meter_invalid_reading_cases.png",
+      "path": "C:\\Users\\BeboyPC\\Downloads\\CS112\\COWD\\documentation\\screenshots\\06_meter_invalid_reading_cases.png",
+      "bbox": [
+        48,
+        71,
+        1168,
+        771
+      ],
+      "size_bytes": 37567,
+      "non_blank": true
+    },
+    "popups": [
+      {
+        "level": "ERROR",
+        "title": "Reading Validation",
+        "message": "Current reading is required and cannot be blank."
+      },
+      {
+        "level": "ERROR",
+        "title": "Reading Validation",
+        "message": "Current reading must be a valid numeric value."
+      },
+      {
+        "level": "ERROR",
+        "title": "Reading Validation",
+        "message": "Current reading cannot be negative (must be >= 0)."
+      },
+      {
+        "level": "ERROR",
+        "title": "Reading Validation",
+        "message": "Current reading cannot be less than the previous reading."
+      }
+    ],
+    "status": "PASS"
+  },
+  {
+    "step": "07_billing_compute_and_save",
+    "tc": "TC-12, TC-14",
+    "capture": {
+      "file": "07_billing_compute_and_save.png",
+      "path": "C:\\Users\\BeboyPC\\Downloads\\CS112\\COWD\\documentation\\screenshots\\07_billing_compute_and_save.png",
+      "bbox": [
+        48,
+        71,
+        1168,
+        771
+      ],
+      "size_bytes": 37961,
+      "non_blank": true
+    },
+    "popups": [
+      {
+        "level": "INFO",
+        "title": "Bill Saved",
+        "message": "Saved B001 for ACC-101 (2026-12): PHP 1,160.00"
+      }
+    ],
+    "status": "PASS"
+  },
+  {
+    "step": "08_payments_partial_and_full",
+    "tc": "TC-15, TC-16, TC-17",
+    "capture": {
+      "file": "08_payments_partial_and_full.png",
+      "path": "C:\\Users\\BeboyPC\\Downloads\\CS112\\COWD\\documentation\\screenshots\\08_payments_partial_and_full.png",
+      "bbox": [
+        48,
+        71,
+        1168,
+        771
+      ],
+      "size_bytes": 24899,
+      "non_blank": true
+    },
+    "popups": [],
+    "status": "PASS"
+  },
+  {
+    "step": "09_billing_history_filter",
+    "tc": "TC-19",
+    "capture": {
+      "file": "09_billing_history_filter.png",
+      "path": "C:\\Users\\BeboyPC\\Downloads\\CS112\\COWD\\documentation\\screenshots\\09_billing_history_filter.png",
+      "bbox": [
+        48,
+        71,
+        1168,
+        771
+      ],
+      "size_bytes": 24899,
+      "non_blank": true
+    },
+    "popups": [],
+    "status": "PASS"
+  },
+  {
+    "step": "10_reports_and_csv_export",
+    "tc": "TC-20",
+    "capture": {
+      "file": "10_reports_and_csv_export.png",
+      "path": "C:\\Users\\BeboyPC\\Downloads\\CS112\\COWD\\documentation\\screenshots\\10_reports_and_csv_export.png",
+      "bbox": [
+        48,
+        71,
+        1168,
+        771
+      ],
+      "size_bytes": 48740,
+      "non_blank": true
+    },
+    "popups": [],
+    "status": "PASS"
+  },
+  {
+    "step": "11_help_about_modal",
+    "tc": "TC-01-Help",
+    "capture": {
+      "file": "11_help_about_modal.png",
+      "path": "C:\\Users\\BeboyPC\\Downloads\\CS112\\COWD\\documentation\\screenshots\\11_help_about_modal.png",
+      "bbox": [
+        8,
+        31,
+        688,
+        531
+      ],
+      "size_bytes": 23876,
+      "non_blank": true
+    },
+    "popups": [],
+    "status": "PASS"
+  }
+]

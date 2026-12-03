@@ -1,0 +1,23 @@
+Agent Presentation-Builder (Frontend Slides + No-AI-Slop) Log
+============================================================
+Date: 2026-12-03
+Target: C:\Users\BeboyPC\Downloads\CS112\COWD\presentation\COWD_PIT_Presentation.html
+
+1. Embedded Screenshots (11/11 from documentation/screenshots/):
+   - ../documentation/screenshots/01_launcher_dashboard.png (Slide 4)
+   - ../documentation/screenshots/02_customers_list_and_add.png (Slide 5)
+   - ../documentation/screenshots/03_classification_rules.png (Slide 5)
+   - ../documentation/screenshots/04_tariff_management.png (Slide 6)
+   - ../documentation/screenshots/05_meter_specs_and_valid_reading.png (Slide 7)
+   - ../documentation/screenshots/06_meter_invalid_reading_cases.png (Slide 7)
+   - ../documentation/screenshots/07_billing_compute_and_save.png (Slide 8)
+   - ../documentation/screenshots/08_payments_partial_and_full.png (Slide 9)
+   - ../documentation/screenshots/09_billing_history_filter.png (Slide 9)
+   - ../documentation/screenshots/10_reports_and_csv_export.png (Slide 10)
+   - ../documentation/screenshots/11_help_about_modal.png (Slide 11)
+   - Plus UML Class Diagram: ../documentation/diagrams/uml_class_diagram.png (Slide 3)
+
+2. Verification:
+   - 13-slide fixed 16:9 (1920x1080) HTML deck built with Swiss Modern / Blue Professional preset.
+   - Mapped every CS 112 PIT requirement (Sec. 4, 6, 7, 8, 9, 13, 15) to real screenshots and TC-01..TC-20 results from tests/TEST_AND_SCREENSHOT_REPORT.md.
+   - Headless Playwright and Edge print-to-PDF were not available in this environment; PDF export skipped.

@@ -1,0 +1,66 @@
+================================================================================
+M01 EXECUTION LOG — Danlord Farell A. Soriano
+Role: App Launcher, Seed Loader & Final ZIP Packager
+================================================================================
+
+1. THOUGHT PROCESS & INTEGRATION NOTES
+- Read AGENT_SYNC.md to confirm M02-M12 status and inspect the COWDApp shell
+  (source/ui/app.py), DataStore (source/data_store.py), and seed_data.py.
+- Built source/main_launcher.py as the single entry point:
+  * Adds project root and source/ to sys.path for both CLI and Thonny.
+  * Loads get_seed_data() into DataStore (keeping default tariffs).
+  * Displays the required banner:
+    "Academic simulation only – not an official utility billing system."
+  * Mounts all module frames (Dashboard, Customers, Classification, Tariffs,
+    Meters & Readings, Billing, Payments & History, Reports) using
+    inspect.signature() so frames expecting store, data_store, or customers
+    all initialize cleanly without modifying other agents' files.
+  * Adds a quick-launch button for HelpAboutModal (M12) inside Help/About.
+- Wrote README.txt with Python version, launch command, folder guide, and
+  M01-M12 contribution summary.
+- Wrote build_zip.py to package source/, documentation/, references/, tests/,
+  presentation/, and README.txt (excluding __pycache__ and .pyc) into
+  dist/CS112_Section_GroupNumber_COWDBillingSystem.zip.
+
+2. END-TO-END SMOKE TEST OUTPUT
+A) main_launcher.py headless initialization & tab-switching check:
+   Command:
+   python -c "from source.main_launcher import build_app; app = build_app(); [app.select_tab(n) for n in app.NAV_ITEMS]; app.update_idletasks(); print('Mounted:', list(app.frames.keys())); print('Seeded customers:', len(app.store.customers)); app.destroy()"
+   Output:
+   Mounted: ['Dashboard', 'Customers', 'Classification', 'Tariffs', 'Meters & Readings', 'Billing', 'Payments & History', 'Reports', 'Help/About']
+   Seeded customers: 11
+   Exit code: 0
+
+B) tests/test_driver.py execution:
+   Command:
+   python tests/test_driver.py
+   Output:
+   [PASS] TC-01: Customer creation & Residential classification
+   [PASS] TC-02: Commercial & Government classifications
+   [PASS] TC-03: Customer to_dict() & private __ encapsulation
+   [PASS] TC-04: Duplicate account ID rejection
+   [PASS] TC-05: Dashboard KPI aggregations
+   [PASS] TC-06: Classification-wise summary reconciliation
+   [FAIL] TC-07: Innovation 1 High-Consumption Alert & Tips -> 
+   [PASS] TC-08: Meter reading & consumption calculation
+   [PASS] TC-09: Invalid meter reading rejection
+   [FAIL] TC-10: Meter multiplier & 0-usage boundary -> 
+   [PASS] TC-11: Meter to_dict() & reading history
+   [PASS] TC-12: Tariff 0-usage minimum charge
+   [PASS] TC-13: Tariff bracket boundaries
+   [PASS] TC-14: Rate-history snapshot preservation
+   [PASS] TC-15: Partial payment & remaining balance
+   [PASS] TC-16: Full payment & change calculation
+   [PASS] TC-17: Invalid payment rejection
+   [PASS] TC-18: DataStore CRUD & JSON persistence
+   [PASS] TC-19: Innovation 2 Itemized Receipt .txt export
+   [PASS] TC-20: Innovation 2 CSV UTF-8 exports
+   SUMMARY: 18/20 tests passed.
+
+3. FINAL MANIFEST (M01 DELIVERABLES)
+- source/main_launcher.py
+- README.txt
+- build_zip.py
+- dist/CS112_Section_GroupNumber_COWDBillingSystem.zip
+- AGENT_SYNC.md (updated M01 status to READY FOR SUBMISSION)
+- logs/M01_Danlord_Farell_A_Soriano.txt

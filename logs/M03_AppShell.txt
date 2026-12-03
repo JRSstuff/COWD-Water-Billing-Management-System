@@ -1,0 +1,46 @@
+M03_AppShell.txt — Agent M03 Log
+=================================
+
+1. Thought Process & Architecture
+---------------------------------
+- Inspected `AGENT_SYNC.md` and `source/ui/meter_reading_frame.py` (M08) to match
+  existing Tkinter styling (`#f0f0f0` background, `#e1e8f0` header bar, academic
+  disclaimer banner on the right).
+- Kept everything 100% Python Standard Library (`tkinter`, `json`, `os`, `sys`,
+  `datetime`) and Thonny-compatible.
+
+2. Navigation Design (`source/ui/base_frame.py` & `source/ui/app.py`)
+---------------------------------------------------------------------
+- `BaseModuleFrame(tk.Frame)`:
+  - Renders a standard header bar with module title, optional subtitle, and the
+    mandatory banner: "Academic simulation only – not an official utility billing system."
+  - Exposes `self.store` (shared `DataStore`) and `self.content` (main widget container).
+  - Defines `refresh()` lifecycle hook called automatically on tab switch.
+- `COWDApp(tk.Tk)`:
+  - Left sidebar (`#1e293b`) with 9 navigation buttons:
+    Dashboard, Customers, Classification, Tariffs, Meters & Readings,
+    Billing, Payments & History, Reports, Help/About.
+  - Main content container uses `grid(row=0, column=0, sticky="nsew")` so
+    `tkraise()` switches views cleanly without destroying widget state.
+  - `register_module(name, frame)` allows M04–M10 to mount their frames.
+  - `select_tab(name)` raises the target frame, highlights the active sidebar
+    button, and invokes `frame.refresh()` if present.
+
+3. State Store Notes (`source/data_store.py`)
+---------------------------------------------
+- `DataStore` holds `customers`, `meters`, `tariffs`, `bills`, `payments`, and
+  `audit_log` in memory.
+- Uniform `_get_field()` and `_serialize_item()` helpers allow storing either
+  OOP model instances (with `to_dict()`, properties, or `get_*` methods) or
+  plain dictionaries.
+- Provides generic CRUD (`find_by_id`, `find_all_by`, `add_item`, `update_item`,
+  `delete_item`) and domain-specific helpers (`add_customer`, `get_customer`,
+  `get_meters_by_account`, `get_bills_by_account`, `get_payments_by_bill`, etc.).
+- Optional JSON persistence via `save_to_json(filepath)` and `load_from_json(filepath)`.
+- `seed_default_data()` includes `ACC-101`, `MTR-101`, and `B001`.
+
+4. Verification
+---------------
+- Verified `DataStore` CRUD, duplicate ID guard, and JSON save/load round-trip.
+- Verified `COWDApp` instantiation, `BaseModuleFrame` subclass registration via
+  `register_module()`, and `refresh()` invocation on `select_tab()`.

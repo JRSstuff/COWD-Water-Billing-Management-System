@@ -1,0 +1,12 @@
+=== COWD GUI Screenshot & Automated QA Suite ===
+[01] Dashboard captured: 48546 bytes, non_blank=True
+[02] Customers captured: 51028 bytes, non_blank=True
+[03] Classification captured: 41851 bytes, non_blank=True
+[04] Tariffs captured: 30080 bytes, non_blank=True
+[05] Meter valid reading captured: 37552 bytes, non_blank=True
+[06] Meter invalid cases captured: 37567 bytes, non_blank=True
+[07] Billing captured: 37961 bytes, non_blank=True
+[08] Payments captured: 24899 bytes, non_blank=True
+[09] Billing history filter captured: 24899 bytes, non_blank=True
+[10] Reports captured: 48740 bytes, non_blank=True
+[11] Help/About modal captured: 23876 bytes, non_blank=True

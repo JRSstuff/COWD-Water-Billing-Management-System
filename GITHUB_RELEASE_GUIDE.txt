@@ -1,0 +1,25 @@
+HOW TO PUSH TO GITHUB & ATTACH COWD_Billing_System.exe TO A RELEASE
+=====================================================================
+
+1. Initialize / Verify Git Repository (from C:\Users\BeboyPC\Downloads\CS112\COWD):
+   git status
+   git add README.md .gitignore GITHUB_RELEASE_GUIDE.txt source/ documentation/ references/ tests/ presentation/ logs/ AGENT_SYNC.md
+   git commit -m "docs: add GitHub README, .gitignore, and release guide"
+
+2. Push to GitHub:
+   git branch -M main
+   git remote add origin https://github.com/<your-username>/<your-repo>.git
+   git push -u origin main
+
+3. Create a GitHub Release & Attach the Standalone .exe:
+   - Go to your repository on GitHub -> Click "Releases" (right sidebar) -> "Draft a new release".
+   - Tag version: v1.0.0
+   - Release title: COWD Water Billing & Management System v1.0.0 (CS 112 PIT)
+   - Description:
+     Standalone Windows executable for CS 112 Final Term PIT (no Python installation required).
+     Download `COWD_Billing_System.exe` below and double-click to run.
+   - Drag and drop `dist/exe_test/COWD_Billing_System.exe` into the "Attach binaries" box.
+   - Click "Publish release".
+
+4. Share with Group Members / Testers:
+   - Send them the `releases/latest` link and `dist/exe_test/HOW_TO_TEST.txt`.

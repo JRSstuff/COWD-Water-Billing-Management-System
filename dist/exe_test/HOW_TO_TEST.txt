@@ -1,0 +1,41 @@
+COWD Water Billing & Management System — Standalone .exe Testing Checklist
+==========================================================================
+
+1. Launch the App
+   - Double-click `COWD_Billing_System.exe`.
+   - Confirm the window opens cleanly with no console window, no error popups, and the academic disclaimer banner visible at the top.
+
+2. Dashboard & Reports
+   - Verify summary metrics load (customers, meters, bills, revenue).
+   - Check that charts/tables render without blank or overlapping widgets.
+
+3. Customers & Classification
+   - View seeded customers (`ACC-101`, `COWD-0001` to `COWD-0010`).
+   - Add or edit a test customer and verify it appears in the table.
+   - Check the Classification tab for Residential / Commercial / Government groupings.
+
+4. Tariffs
+   - Inspect tariff brackets and rates for each classification and meter size.
+
+5. Meters & Readings
+   - Select a meter (e.g., `MTR-101`), enter a valid new reading, and confirm consumption is calculated.
+   - Try an invalid reading (e.g., lower than previous or non-numeric) and confirm validation blocks it cleanly.
+
+6. Billing
+   - Generate a bill for the updated meter reading.
+   - Verify water charge, environmental fee, VAT, and total due are computed.
+
+7. Payments & History
+   - Record a partial or full payment on an unpaid bill (e.g., `B001`).
+   - Confirm balance and status (`Paid` / `Partial`) update and payment history records the transaction.
+
+8. CSV / TXT Export
+   - Export a CSV summary or TXT receipt from the Reports / Billing / Payments tab.
+   - Confirm the exported `.csv` or `.txt` file appears in the same folder as `COWD_Billing_System.exe` (not in a temp folder).
+
+9. Help / About
+   - Open the Help/About tab and click "Open Detailed Help & About (M12)".
+   - Confirm the modal opens cleanly.
+
+Reporting Bugs:
+- Note the tab name, exact steps taken, and any error message or screenshot, and share in the group chat before final submission.

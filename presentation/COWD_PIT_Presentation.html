@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COWD Water Billing &amp; Management System — CS 112 PIT Defense</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ===========================================
+       FIXED 16:9 STAGE: MANDATORY BASE STYLES
+       =========================================== */
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: var(--stage-bg, #0f172a);
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #0f172a;
+    }
+    .deck-viewport {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      background: var(--stage-bg, #0f172a);
+    }
+    .deck-stage {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      transform-origin: 0 0;
+      background: #ffffff;
+    }
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      display: block;
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+      background: #ffffff;
+      box-sizing: border-box;
+      padding: 56px 80px 80px 80px;
+    }
+    .slide.active,
+    .slide.visible {
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+      z-index: 1;
+    }
+    img, video, canvas, svg {
+      max-width: 100%;
+      max-height: 100%;
+    }
+    .deck-controls {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(15, 23, 42, 0.92);
+      color: #ffffff;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+    .deck-controls button {
+      background: #1e293b;
+      color: #ffffff;
+      border: 1px solid #334155;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .deck-controls button:hover {
+      background: #0052cc;
+      border-color: #0052cc;
+    }
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.15);
+      z-index: 1001;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 7.69%;
+      background: #0052cc;
+      transition: width 0.2s ease;
+    }
+    @media print {
+      html, body { width: 1920px; height: auto; overflow: visible; background: #fff; }
+      .deck-viewport { position: static; overflow: visible; background: #fff; }
+      .deck-stage { position: static; width: auto; height: auto; transform: none !important; background: none; }
+      .slide {
+        position: relative;
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+        width: 1920px;
+        height: 1080px;
+        break-after: page;
+        page-break-after: always;
+      }
+      .slide:last-child { break-after: auto; page-break-after: auto; }
+      .deck-controls, .progress-track { display: none !important; }
+    }
+
+    /* ===========================================
+       SWISS MODERN / BLUE PROFESSIONAL DESIGN
+       =========================================== */
+    :root {
+      --navy: #0f172a;
+      --blue: #0052cc;
+      --blue-soft: #eff6ff;
+      --blue-border: #bfdbfe;
+      --slate: #475569;
+      --border: #e2e8f0;
+      --surface: #f8fafc;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --red: #b91c1c;
+      --red-soft: #fee2e2;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+    }
+    .slide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 3px solid var(--navy);
+      padding-bottom: 14px;
+      margin-bottom: 28px;
+    }
+    .slide-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--blue);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+    }
+    h1, h2 {
+      font-family: 'Archivo', sans-serif;
+      font-weight: 800;
+      margin: 0;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+    }
+    h2 { font-size: 40px; line-height: 1.1; }
+    .slide-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--slate);
+    }
+    .badge {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 4px;
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid #fde68a;
+    }
+    .badge-blue { background: var(--blue-soft); color: var(--blue); border-color: var(--blue-border); }
+    .badge-green { background: var(--green-soft); color: var(--green); border-color: #bbf7d0; }
+    .badge-red { background: var(--red-soft); color: var(--red); border-color: #fecaca; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      height: calc(100% - 105px);
+      align-items: stretch;
+    }
+    .grid-2-wide {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 32px;
+      height: calc(100% - 105px);
+      align-items: stretch;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--blue);
+      padding: 24px 26px;
+      border-radius: 6px;
+      box-sizing: border-box;
+    }
+    .card.navy { border-top-color: var(--navy); }
+    .card.green { border-top-color: var(--green); }
+    .card.red { border-top-color: var(--red); }
+    .card h3 {
+      font-family: 'Archivo', sans-serif;
+      font-size: 22px;
+      margin: 0 0 12px 0;
+      color: var(--navy);
+    }
+    p, li {
+      font-size: 19px;
+      line-height: 1.45;
+      color: #1e293b;
+      margin: 0 0 8px 0;
+    }
+    ul { margin: 0; padding-left: 22px; }
+    li { margin-bottom: 8px; }
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.86em;
+      background: #e2e8f0;
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: var(--navy);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 17px;
+      background: #ffffff;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      text-align: left;
+    }
+    th {
+      background: var(--navy);
+      color: #ffffff;
+      font-family: 'Archivo', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    tr:nth-child(even) td { background: var(--surface); }
+    .num { font-family: 'JetBrains Mono', monospace; text-align: right; }
+
+    /* Screenshot & Diagram Containers */
+    .shot-frame {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+      overflow: hidden;
+    }
+    .shot-frame img {
+      max-width: 100%;
+      max-height: 700px;
+      object-fit: contain;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+    }
+    .shot-caption {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: var(--slate);
+      margin-top: 8px;
+      text-align: center;
+    }
+    .shot-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      height: 100%;
+    }
+    .shot-stack .shot-frame {
+      flex: 1;
+      min-height: 0;
+    }
+    .shot-stack .shot-frame img {
+      max-height: 330px;
+    }
+
+    /* Title Slide */
+    .title-slide {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #ffffff;
+      border-left: 18px solid var(--blue);
+      padding: 68px 92px;
+    }
+    .title-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .uni-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--blue);
+      letter-spacing: 0.05em;
+    }
+    .title-hero h1 {
+      font-size: 70px;
+      line-height: 1.05;
+      margin-bottom: 18px;
+      max-width: 1400px;
+    }
+    .title-sub {
+      font-size: 26px;
+      color: var(--slate);
+      margin-bottom: 24px;
+      max-width: 1300px;
+    }
+    .title-meta {
+      display: grid;
+      grid-template-columns: 1fr 2.2fr;
+      gap: 32px;
+      border-top: 2px solid var(--border);
+      padding-top: 24px;
+    }
+    .meta-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      text-transform: uppercase;
+      color: var(--slate);
+      margin-bottom: 6px;
+    }
+    .meta-val {
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+  <div class="deck-viewport">
+    <div class="deck-stage" id="deckStage">
+
+      <!-- SLIDE 1: TITLE & COMPLIANCE OVERVIEW -->
+      <section class="slide title-slide active">
+        <div class="title-top">
+          <div class="uni-tag">USTP CDO &bull; BSCS &bull; CS 112 PIT</div>
+          <span class="badge">Academic simulation only &ndash; not an official utility billing system.</span>
+        </div>
+
+        <div class="title-hero">
+          <h1>COWD Water Billing &amp; Management System</h1>
+          <div class="title-sub">
+            Python 3.14 &amp; Tkinter 8.6 desktop simulation of Cagayan de Oro Water District tiered billing, meter validation, and payment tracking.
+          </div>
+          <span class="badge badge-blue">Standard Library Only &bull; Thonny-Compatible &bull; 11/11 GUI Screens Verified</span>
+        </div>
+
+        <div class="title-meta">
+          <div>
+            <div class="meta-label">Submitted To</div>
+            <div class="meta-val">Mr. Kenneth C. Ampolitod<br />December 2026</div>
+          </div>
+          <div>
+            <div class="meta-label">Project Team (M01&ndash;M12)</div>
+            <div class="meta-val">
+              Danlord Farell A. Soriano (M01) &bull; Glyza R. Sabarket (M05, M12) &bull; Joelay Mae A. Ubaub (M06, M12) &bull;
+              Kirby Brian O. Suarez (M07) &bull; Ryan G. Romero (M08) &bull; James Matthew G. Uba (M09) &bull;
+              Josh Vincent Rombines (M10, M11) &bull; Justine Roy P. Salvador (M11)
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: PIT SEC. 4 — COWD TARIFF RESEARCH & CLASSIFICATION RULES -->
+      <section class="slide">
+        <div class="slide-header">
+          <div>
+            <div class="slide-kicker">PIT Sec. 4 &bull; Domain &amp; Tariff Basis</div>
+            <h2>COWD Tariff Research &amp; Classification Rules</h2>
+          </div>
+          <div class="slide-num">02 / 13</div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <div class="card navy" style="margin-bottom: 20px;">
+              <h3>Classifications &amp; Separate Business Type</h3>
+              <ul>
+                <li><strong>3+ Classifications Modeled:</strong> Residential, Commercial/Industrial, Government, and Bulk/Wholesale.</li>
+                <li><strong>Meter Sizes:</strong> <code>1/2&quot;</code> standard baseline plus <code>3/4&quot;</code>, <code>1&quot;</code>, <code>1 1/2&quot;</code>, <code>2&quot;</code> slots.</li>
+                <li><strong>Separate <code>Business Type</code>:</strong> Set to <code>N/A</code> for Residential/Government; records category (e.g., Retail) for Commercial without overriding official tariff rates.</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>Cited Regulatory Sources</h3>
+              <ul>
+                <li><strong>COWD Official Portal:</strong> <code>cowd.gov.ph</code> (2014 baseline &#8369;218.40 min for 0&ndash;10 m&sup3;).</li>
+                <li><strong>LWUA Framework:</strong> Progressive blocks (<code>0&ndash;10</code>, <code>11&ndash;20</code>, <code>21&ndash;30</code>, <code>31&ndash;40</code>, <code>41+</code> m&sup3;).</li>
+                <li><strong>RA 9994 (Senior Citizen):</strong> 5% discount for Residential <code>&le; 30 m&sup3;</code>.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card" style="display: flex; flex-direction: column; justify-content: center;">
+            <h3>Approved Simulation Tariff Schedule (1/2&quot; Meter, PHP)</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Classification</th>
+                  <th class="num">0&ndash;10 m&sup3;</th>
+                  <th class="num">11&ndash;20</th>
+                  <th class="num">21&ndash;30</th>
+                  <th class="num">31&ndash;40</th>
+                  <th class="num">41+</th>
+                  <th class="num">Env. Fee</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Residential</strong></td><td class="num">210.00</td><td class="num">22.50</td><td class="num">25.50</td><td class="num">29.00</td><td class="num">33.00</td><td class="num">15.00</td></tr>
+                <tr><td><strong>Commercial</strong></td><td class="num">420.00</td><td class="num">45.00</td><td class="num">51.00</td><td class="num">58.00</td><td class="num">66.00</td><td class="num">30.00</td></tr>
+                <tr><td><strong>Government</strong></td><td class="num">315.00</td><td class="num">33.75</td><td class="num">38.25</td><td class="num">43.50</td><td class="num">49.50</td><td class="num">20.00</td></tr>
+              </tbody>
+            </table>
+            <p style="margin-top: 16px; font-size: 17px; color: var(--slate);">
+              Sources: <code>references/cowd_tariff_references.md</code> &amp; <code>documentation/manual_computations.md</code>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: PIT SEC. 7 — OOP ARCHITECTURE & ENCAPSULATION -->
+      <section class="slide">
+        <div class="slide-header">
+          <div>
+            <div class="slide-kicker">PIT Sec. 7 &bull; Software Architecture</div>
+            <h2>5-Class OOP Contract &amp; Separation of Concerns</h2>
+          </div>
+          <div class="slide-num">03 / 13</div>
+        </div>
+
+        <div class="grid-2-wide">
+          <div>
+            <div class="card" style="margin-bottom: 18px;">
+              <h3>Encapsulation &amp; Math Isolation</h3>
+              <ul>
+                <li><strong>Private <code>__</code> Attributes:</strong> All 5 models use private fields with <code>@property</code> / getters-setters and <code>to_dict()</code>.</li>
+                <li><strong>GUI-Free Math:</strong> <code>billing_helpers.py</code> computes bracket totals independently of Tkinter event handlers.</li>
+              </ul>
+            </div>
+            <table>
+              <thead>
+                <tr><th>Class</th><th>Private State &amp; Responsibility</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>Customer</code></td><td><code>__account_id</code>, <code>__classification</code>, <code>__status</code></td></tr>
+                <tr><td><code>Meter</code></td><td><code>__meter_id</code>, <code>__prev_reading</code>, <code>__curr_reading</code>, <code>__multiplier</code></td></tr>
+                <tr><td><code>Tariff</code></td><td><code>__minimum_charge</code>, <code>__tier_rates</code>, <code>compute_charge()</code></td></tr>
+                <tr><td><code>Billing</code></td><td><code>__bill_id</code>, <code>__period</code>, <code>__water_charge</code>, <code>__total_due</code></td></tr>
+                <tr><td><code>Payment</code></td><td><code>__balance</code>, <code>__history</code>, <code>pay(cash) -&gt; (applied, change)</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="shot-frame">
+            <img src="../documentation/diagrams/uml_class_diagram.png" alt="UML Class Diagram" />
+            <div class="shot-caption">documentation/diagrams/uml_class_diagram.png</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: PIT SEC. 6 & 13 — DASHBOARD -->
+      <section class="slide">
+        <div class="slide-header">
+          <div>
+            <div class="slide-kicker">PIT Sec. 6 &amp; 13 &bull; Live Module Walkthrough</div>
+            <h2>Dashboard KPIs &amp; Tab-Switch Refresh (TC-01, TC-18)</h2>
+          </div>
+          <div class="slide-num">04 / 13</div>
+        </div>
+
+        <div class="grid-2-wide">
+          <div class="card">
+            <h3>What This Screen Proves</h3>
+            <ul>
+              <li><strong>Live Derived Totals:</strong> Active accounts, total consumption (m&sup3;), total billed, collected, and outstanding balance are computed directly from stored records.</li>
+              <li><strong>Refresh on Tab Switch:</strong> <code>BaseModuleFrame.refresh()</code> reloads from <code>DataStore</code> whenever the user opens the Dashboard tab.</li>
+              <li><strong>Innovation 1 Built-In:</strong> Displays the High-Consumption Alert &amp; Water Conservation Tips panel right on launch.</li>
+            </ul>
+            <p style="margin-top: 16px;"><span class="badge badge-green">TC-01 / TC-18 PASS</span></p>
+          </div>
+
+          <div class="shot-frame">
+            <img src="../documentation/screenshots/01_launcher_dashboard.png" alt="Dashboard Screenshot" />
+            <div class="shot-caption">01_launcher_dashboard.png (48,546 bytes, verified non-blank)</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: PIT SEC. 6 & 13 — CUSTOMERS & CLASSIFICATION -->
+      <section class="slide">
+        <div class="slide-header">
+          <div>
+            <div class="slide-kicker">PIT Sec. 6 &amp; 13 &bull; Live Module Walkthrough</div>
+            <h2>Customer Registry &amp; Classification Rules (TC-02, TC-13, TC-20)</h2>
+          </div>
+          <div class="slide-num">05 / 13</div>
+        </div>
+
+        <div class="grid-2-wide">
+          <div class="card">
+            <h3>Validation &amp; Business Rules</h3>
+            <ul>
+              <li><strong>Duplicate Account Rejection (<code>TC-13</code>):</strong> Re-adding <code>COWD-9999</code> triggers a loop check and blocks with an explicit error popup.</li>
+              <li><strong>Deactivate, Not Delete (<code>TC-20</code>):</strong> Accounts switch status to <code>Disconnected</code> to preserve billing history.</li>
+              <li><strong>Separate Business Type (<code>TC-02</code>):</strong> Non-business accounts default to <code>N/A</code>; Commercial accounts record business type as metadata only.</li>
+            </ul>
+            <p style="margin-top: 16px;"><span class="badge badge-green">TC-02 / TC-04 / TC-13 / TC-20 PASS</span></p>
+          </div>
+
+          <div class="shot-stack">
+            <div class="shot-frame">
+              <img src="../documentation/screenshots/02_customers_list_and_add.png" alt="Customers List and Add" />
+              <div class="shot-caption">02_customers_list_and_add.png</div>
+            </div>
+            <div class="shot-frame">
+              <img src="../documentation/screenshots/03_classification_rules.png" alt="Classification Rules" />
+              <div class="shot-caption">03_classification_rules.png</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: PIT SEC. 6 & 13 — TARIFF MANAGEMENT & RATE SNAPSHOT -->
+      <section class="slide">
+        <div class="slide-header">
+          <div>
+            <div class="slide-kicker">PIT Sec. 6 &amp; 13 &bull; Live Module Walkthrough</div>
+            <h2>Tariff Management &amp; Rate Snapshot (TC-03, TC-12, TC-18)</h2>
+          </div>
+          <div class="slide-num">06 / 13</div>
+        </div>
+
+        <div class="grid-2-wide">
+          <div class="card">
+            <h3>Tariff Safeguards</h3>
+            <ul>
+              <li><strong>Input Validation (<code>TC-03 / TC-12</code>):</strong> <code>update_tariff()</code> rejects empty Tariff IDs, negative rates, missing fields, or overlapping brackets.</li>
+              <li><strong>Immutable <code>rate_snapshot</code> (<code>TC-18</code>):</strong> Generating a bill freezes the active classification, meter size, and bracket rates inside the bill record so future tariff edits never alter historical bills.</li>
+            </ul>
+            <p style="margin-top: 16px;"><span class="badge badge-green">TC-03 / TC-06 / TC-07 / TC-12 PASS</span></p>
+          </div>
+
+          <div class="shot-frame">
+            <img src="../documentation/screenshots/04_tariff_management.png" alt="Tariff Management" />
+            <div class="shot-caption">04_tariff_management.png (30,080 bytes, verified non-blank)</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: PIT SEC. 6 & 13 — METER SPECS & READING VALIDATION -->
+      <section class="slide">
+        <div class="slide-header">
+          <div>
+            <div class="slide-kicker">PIT Sec. 6 &amp; 13 &bull; Live Module Walkthrough</div>
+            <h2>Meter Specs &amp; Reading Validation (TC-08 to TC-11)</h2>
+          </div>
+          <div class="slide-num">07 / 13</div>
+        </div>
+
+        <div class="grid-2-wide">
+          <div class="card">
+            <h3>Zero-Crash <code>try/except</code> Validation</h3>
+            <ul>
+              <li><strong>Utility Specs:</strong> Water (<code>m&sup3;</code>, multiplier <code>1.0</code>) vs. Electricity (<code>kWh</code>) unit separation.</li>
+              <li><strong>Valid Compute (<code>TC-08</code>):</strong> <code>MTR-101</code> Prev <code>100</code>, Curr <code>145</code> computes <code>45.00 m&sup3;</code>.</li>
+              <li><strong>Blocked Invalid Cases:</strong>
+                <ul>
+                  <li>Blank reading (<code>TC-08</code>) &rarr; rejected</li>
+                  <li>Non-numeric <code>&quot;abc&quot;</code> (<code>TC-09</code>) &rarr; rejected</li>
+                  <li>Negative <code>-25</code> (<code>TC-10</code>) &rarr; rejected</li>
+                  <li>Reversed <code>200 &rarr; 150</code> (<code>TC-11</code>) &rarr; rejected</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+
+          <div class="shot-stack">
+            <div class="shot-frame">
+              <img src="../documentation/screenshots/05_meter_specs_and_valid_reading.png" alt="Meter Valid Reading" />
+              <div class="shot-caption">05_meter_specs_and_valid_reading.png</div>
+            </div>
+            <div class="shot-frame">
+              <img src="../documentation/screenshots/06_meter_invalid_reading_cases.png" alt="Meter Invalid Reading Cases" />
+              <div class="shot-caption">06_meter_invalid_reading_cases.png</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: PIT SEC. 6 & 13 — BILLING & MANUAL VS SYSTEM MATH -->
+      <section class="slide">
+        <div class="slide-header">
+          <div>
+            <div class="slide-kicker">PIT Sec. 6 &amp; 13 &bull; Mathematical Proof</div>
+            <h2>Billing Statement &amp; 0.00 PHP Discrepancy Proof (TC-14)</h2>
+          </div>
+          <div class="slide-num">08 / 13</div>
+        </div>
+
+        <div class="grid-2-wide">
+          <div>
+            <div class="card" style="margin-bottom: 16px;">
+              <h3>Billing Controls</h3>
+              <ul>
+                <li><strong>2-Decimal PHP Rounding:</strong> <code>round(amount, 2)</code> across every bracket.</li>
+                <li><strong>Duplicate-Period Block (<code>TC-14</code>):</strong> Prevents saving two bills for the same Account ID + <code>YYYY-MM</code> period.</li>
+              </ul>
+            </div>
+            <table>
+              <thead>
+                <tr><th>Case</th><th class="num">Manual</th><th class="num">System</th><th class="num">Diff</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Residential 0 m&sup3;</td><td class="num">225.00</td><td class="num">225.00</td><td class="num">0.00</td></tr>
+                <tr><td>Residential 10 m&sup3;</td><td class="num">225.00</td><td class="num">225.00</td><td class="num">0.00</td></tr>
+                <tr><td>Residential 11 m&sup3;</td><td class="num">247.50</td><td class="num">247.50</td><td class="num">0.00</td></tr>
+                <tr><td><strong>Residential 45 m&sup3;</strong></td><td class="num"><strong>1,160.00</strong></td><td class="num"><strong>1,160.00</strong></td><td class="num"><strong>0.00</strong></td></tr>
+                <tr><td>Commercial 45 m&sup3;</td><td class="num">2,320.00</td><td class="num">2,320.00</td><td class="num">0.00</td></tr>
+                <tr><td>Government 25 m&sup3;</td><td class="num">863.75</td><td class="num">863.75</td><td class="num">0.00</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="shot-frame">
+            <img src="../documentation/screenshots/07_billing_compute_and_save.png" alt="Billing Compute and Save" />
+            <div class="shot-caption">07_billing_compute_and_save.png (Saved B001 for ACC-101: PHP 1,160.00)</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: PIT SEC. 6 & 13 — PAYMENTS & BILLING HISTORY -->
+      <section class="slide">
+        <div class="slide-header">
+          <div>
+            <div class="slide-kicker">PIT Sec. 6 &amp; 13 &bull; Live Module Walkthrough</div>
+            <h2>Payments, Change Calculation &amp; History Filters (TC-15 to TC-19)</h2>
+          </div>
+          <div class="slide-num">09 / 13</div>
+        </div>
+
+        <div class="grid-2-wide">
+          <div class="card">
+            <h3>Payment &amp; History Rules</h3>
+            <ul>
+              <li><strong>Partial &amp; Excess Cash (<code>TC-15 / TC-16</code>):</strong> Paying <code>400</code> on <code>1,000</code> leaves <code>600</code> (<code>Partial</code>); paying <code>700</code> settles the bill and returns <code>100</code> change (<code>Paid</code>).</li>
+              <li><strong>Invalid Payment Guard (<code>TC-17</code>):</strong> Blocks <code>&le; 0</code> amounts and payments on already-settled bills.</li>
+              <li><strong>History Filters (<code>TC-19</code>):</strong> Filters records by Account ID and Billing Period with preserved rate snapshots.</li>
+            </ul>
+            <p style="margin-top: 16px;"><span class="badge badge-green">TC-15 / TC-16 / TC-17 / TC-19 PASS</span></p>
+          </div>
+
+          <div class="shot-stack">
+            <div class="shot-frame">
+              <img src="../documentation/screenshots/08_payments_partial_and_full.png" alt="Payments Partial and Full" />
+              <div class="shot-caption">08_payments_partial_and_full.png</div>
+            </div>
+            <div class="shot-frame">
+              <img src="../documentation/screenshots/09_billing_history_filter.png" alt="Billing History Filter" />
+              <div class="shot-caption">09_billing_history_filter.png</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: PIT SEC. 6 & 13 — REPORTS & CSV EXPORT -->
+      <section class="slide">
+        <div class="slide-header">
+          <div>
+            <div class="slide-kicker">PIT Sec. 6 &amp; 13 &bull; Live Module Walkthrough</div>
+            <h2>Reports, Classification Loops &amp; CSV/TXT Export (TC-20)</h2>
+          </div>
+          <div class="slide-num">10 / 13</div>
+        </div>
+
+        <div class="grid-2-wide">
+          <div class="card">
+            <h3>Reporting &amp; Audit Output</h3>
+            <ul>
+              <li><strong>Classification Loop Summaries:</strong> Iterates through stored bills to aggregate consumption, billed totals, collected amounts, and balances per classification.</li>
+              <li><strong>One-Click Exports:</strong> Triggers UTF-8 CSV exports and itemized <code>.txt</code> receipts directly from the Reports tab.</li>
+            </ul>
+            <p style="margin-top: 16px;"><span class="badge badge-green">TC-20 PASS</span></p>
+          </div>
+
+          <div class="shot-frame">
+            <img src="../documentation/screenshots/10_reports_and_csv_export.png" alt="Reports and CSV Export" />
+            <div class="shot-caption">10_reports_and_csv_export.png (48,740 bytes, verified non-blank)</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: PIT SEC. 6 & 13 — HELP / ABOUT & USER GUIDE -->
+      <section class="slide">
+        <div class="slide-header">
+          <div>
+            <div class="slide-kicker">PIT Sec. 6 &amp; 13 &bull; Live Module Walkthrough</div>
+            <h2>Help / About Modal &amp; Academic Simulation Notice</h2>
+          </div>
+          <div class="slide-num">11 / 13</div>
+        </div>
+
+        <div class="grid-2-wide">
+          <div class="card">
+            <h3>Built-In User Documentation</h3>
+            <ul>
+              <li><strong>Scrollable User Guide:</strong> Explains step-by-step workflow from Customer registration to Payment settlement.</li>
+              <li><strong>Rounding &amp; Sources:</strong> Documents the 2-decimal PHP rounding rule and COWD/LWUA references.</li>
+              <li><strong>Mandatory Disclaimer:</strong> Displays <em>&ldquo;Academic simulation only &ndash; not an official utility billing system.&rdquo;</em></li>
+            </ul>
+            <p style="margin-top: 16px;"><span class="badge badge-green">HelpAboutModal PASS</span></p>
+          </div>
+
+          <div class="shot-frame">
+            <img src="../documentation/screenshots/11_help_about_modal.png" alt="Help About Modal" />
+            <div class="shot-caption">11_help_about_modal.png (23,876 bytes, verified non-blank)</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 12: PIT SEC. 8 — TWO REQUIRED INNOVATIONS -->
+      <section class="slide">
+        <div class="slide-header">
+          <div>
+            <div class="slide-kicker">PIT Sec. 8 &bull; Value-Added Features</div>
+            <h2>Innovations 1 &amp; 2: Alerts &amp; Portable Exports</h2>
+          </div>
+          <div class="slide-num">12 / 13</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <span class="badge badge-blue" style="margin-bottom: 12px;">INNOVATION 1</span>
+            <h3>High-Consumption Alert &amp; Water Conservation Tips</h3>
+            <ul>
+              <li><strong>Trigger Logic:</strong> <code>ReportsInnovationEngine</code> checks meter consumption against high-usage thresholds (entering 31&ndash;40 and 41+ m&sup3; tiers).</li>
+              <li><strong>User Benefit:</strong> Flags abnormal spikes early on the Dashboard and pairs each alert with concrete leak-check and conservation actions.</li>
+            </ul>
+          </div>
+
+          <div class="card green">
+            <span class="badge badge-green" style="margin-bottom: 12px;">INNOVATION 2</span>
+            <h3>CSV &amp; Text Bill / Report Export (<code>exporter.py</code>)</h3>
+            <ul>
+              <li><strong>Exported Files:</strong>
+                <ul>
+                  <li><code>export_bill_receipt_txt()</code>: Itemized UTF-8 receipt.</li>
+                  <li><code>export_customers_csv()</code>, <code>export_billing_summary_csv()</code>, <code>export_report_summary_csv()</code>.</li>
+                </ul>
+              </li>
+              <li><strong>User Benefit:</strong> Produces printable receipts and Excel-ready UTF-8 CSVs using Python&rsquo;s built-in <code>csv</code> module only.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 13: PIT SEC. 9 & 15 — TEST RESULTS & TEAM CONTRIBUTIONS -->
+      <section class="slide">
+        <div class="slide-header">
+          <div>
+            <div class="slide-kicker">PIT Sec. 9 &amp; 15 &bull; Verification &amp; Ownership</div>
+            <h2>Master Test Results (11/11 GUI, TC-01&ndash;20 PASS) &amp; Team</h2>
+          </div>
+          <div class="slide-num">13 / 13</div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <div class="card green" style="margin-bottom: 18px;">
+              <h3><code>gui_screenshot_tester.py</code> &mdash; ALL PASS</h3>
+              <ul>
+                <li><strong>11 / 11 GUI Screens:</strong> Captured via Win32 <code>PrintWindow</code> + <code>PIL.ImageGrab</code> and verified non-blank.</li>
+                <li><strong>TC-01 to TC-20:</strong> Customer duplicate block (<code>TC-13</code>), Tariff validation (<code>TC-03/12</code>), Meter invalid inputs (<code>TC-08..11</code>), Billing save &amp; duplicate guard (<code>TC-14</code>), Payments &amp; change (<code>TC-15..17</code>), Reports &amp; CSV/TXT export (<code>TC-19..20</code>) all <strong>PASS</strong>.</li>
+              </ul>
+            </div>
+            <div class="card navy">
+              <h3>Submission Package</h3>
+              <p>Single-command launch via <code>main_launcher.py</code>, zero pip dependencies, and full docs in <code>System_Documentation.md</code>.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Team Contributions (M01&ndash;M12)</h3>
+            <table style="font-size: 15px;">
+              <thead>
+                <tr><th>ID</th><th>Member</th><th>Deliverables</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>M01</strong></td><td>Danlord Farell A. Soriano</td><td><code>main_launcher.py</code>, <code>build_zip.py</code></td></tr>
+                <tr><td><strong>M02&ndash;M04</strong></td><td>Customer, Tariff, Billing</td><td><code>customer.py</code>, <code>tariff.py</code>, <code>billing.py</code></td></tr>
+                <tr><td><strong>M05</strong></td><td>Glyza R. Sabarket</td><td><code>manual_computations.md</code>, <code>billing_helpers.py</code></td></tr>
+                <tr><td><strong>M06</strong></td><td>Joelay Mae A. Ubaub</td><td><code>data_store.py</code>, <code>seed_data.py</code></td></tr>
+                <tr><td><strong>M07&ndash;M09</strong></td><td>Suarez, Romero, Uba</td><td>Reports, <code>meter.py</code>, <code>payment.py</code></td></tr>
+                <tr><td><strong>M10&ndash;M11</strong></td><td>Rombines, Salvador</td><td><code>reports_innovation.py</code>, <code>gui_screenshot_tester.py</code></td></tr>
+                <tr><td><strong>M12</strong></td><td>Ubaub &amp; Sabarket</td><td><code>System_Documentation.md</code>, <code>COWD_PIT_Presentation.html</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <div class="deck-controls">
+    <button type="button" id="prevBtn">&larr; Prev</button>
+    <span id="slideCounter">1 / 13</span>
+    <button type="button" id="nextBtn">Next &rarr;</button>
+  </div>
+
+  <script>
+    (function () {
+      const stage = document.getElementById('deckStage');
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const counter = document.getElementById('slideCounter');
+      const progressFill = document.getElementById('progressFill');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      let current = 0;
+
+      function scaleStage() {
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const scale = Math.min(vw / 1920, vh / 1080);
+        const left = (vw - 1920 * scale) / 2;
+        const top = (vh - 1080 * scale) / 2;
+        stage.style.transform = `translate(${left}px, ${top}px) scale(${scale})`;
+      }
+
+      function showSlide(index) {
+        current = Math.max(0, Math.min(slides.length - 1, index));
+        slides.forEach((s, i) => s.classList.toggle('active', i === current));
+        counter.textContent = `${current + 1} / ${slides.length}`;
+        progressFill.style.width = `${((current + 1) / slides.length) * 100}%`;
+      }
+
+      prevBtn.addEventListener('click', () => showSlide(current - 1));
+      nextBtn.addEventListener('click', () => showSlide(current + 1));
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+          e.preventDefault();
+          showSlide(current + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          showSlide(current - 1);
+        } else if (e.key === 'Home') {
+          showSlide(0);
+        } else if (e.key === 'End') {
+          showSlide(slides.length - 1);
+        }
+      });
+
+      window.addEventListener('resize', scaleStage);
+      scaleStage();
+      showSlide(0);
+    })();
+  </script>
+</body>
+</html>
